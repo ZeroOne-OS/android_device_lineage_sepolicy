@@ -13,3 +13,6 @@ system_internal_prop(recovery_update_prop)
 
 # ZeroOne boot animation style (persist.bootanim.zeroone.style)
 system_internal_prop(zeroone_bootanim_prop)
+
+# PIHooks
+system_public_prop(pih_disable_prop)
