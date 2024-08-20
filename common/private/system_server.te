@@ -19,3 +19,6 @@ get_prop(system_server, pih_disable_prop)
 
 # Let system server toggle xtra-daemon
 set_prop(system_server, xtra_control_prop)
+
+# Freeform
+add_service(system_server, lmofreeform_service);
