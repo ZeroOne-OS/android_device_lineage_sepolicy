@@ -10,6 +10,7 @@ type lineage_trust_service, system_api_service, system_server_service, service_m
 
 # Keybox attestation (PropImitationHooks): system_server's AttestationService, found by keystore
 type keybox_service, system_server_service, service_manager_type;
+type parallel_space_service, system_api_service, system_server_service, service_manager_type;
 type pocket_service, system_api_service, system_server_service, service_manager_type;
 
 # Freeform
