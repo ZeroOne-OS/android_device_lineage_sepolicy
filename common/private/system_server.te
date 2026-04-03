@@ -29,3 +29,12 @@ allow system_server app_zygote:process setsched;
 
 # Freeform
 add_service(system_server, lmofreeform_service);
+
+# Boost framework
+add_service(system_server, boost_framework_service);
+
+# Theme Engine
+add_service(system_server, theme_engine_service);
+
+# Refresh Rate Manager
+add_service(system_server, refresh_rate_manager_service);
