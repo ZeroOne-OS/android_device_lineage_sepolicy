@@ -1,0 +1,6 @@
+# Typeface maps the installed fonts under /data/fonts before the first draw,
+# in zygote as well (frameworks/base "base: Keep custom fonts mapped for apps
+# that can no longer open them"). Read-only, like appdomain (system app.te);
+# system_server stays the only writer.
+allow zygote font_data_file:dir r_dir_perms;
+allow zygote font_data_file:file r_file_perms;
