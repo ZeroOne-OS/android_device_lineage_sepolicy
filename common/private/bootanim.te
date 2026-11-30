@@ -1,1 +1,4 @@
 dontaudit bootanim system_data_file:dir search;
+
+# Read the ZeroOne boot animation style
+get_prop(bootanim, zeroone_bootanim_prop)
