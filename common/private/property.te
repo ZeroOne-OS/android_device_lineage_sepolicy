@@ -11,7 +11,7 @@ system_internal_prop(custom_version_prop)
 # Recovery update
 system_internal_prop(recovery_update_prop)
 
-# ZeroOne boot animation style (persist.bootanim.zeroone.style)
+# ZeroOne boot animation style and theme (persist.bootanim.zeroone.{style,theme})
 system_internal_prop(zeroone_bootanim_prop)
 
 # PIHooks
