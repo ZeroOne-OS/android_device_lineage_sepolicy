@@ -6,3 +6,6 @@ type pocket_judge_sysfs, fs_type, sysfs_type;
 
 # Sandbox
 type ax_sandbox_vault_file, file_type, data_file_type, core_data_file_type;
+
+# Custom boot animation ZIP imported by ZeroOne Hub
+type zeroone_bootanim_data_file, file_type, data_file_type, core_data_file_type;

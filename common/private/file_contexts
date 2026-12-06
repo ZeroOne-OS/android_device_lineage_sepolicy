@@ -20,3 +20,6 @@
 
 # Sandbox
 /data/system_ce/[0-9]*/sandbox/vault(/.*)?  u:object_r:ax_sandbox_vault_file:s0
+
+# Custom boot animation ZIP imported by ZeroOne Hub
+/data/misc/zeroone_bootanim(/.*)?           u:object_r:zeroone_bootanim_data_file:s0

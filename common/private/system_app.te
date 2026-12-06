@@ -16,8 +16,13 @@ hal_client_domain(system_app, hal_lineage_health)
 # Allow SetupWizard to set recovery update prop
 set_prop(system_app, recovery_update_prop)
 
-# Allow ZeroOne Hub to pick the boot animation style
+# Allow ZeroOne Hub to pick the boot animation style and manage custom ZIPs
 set_prop(system_app, zeroone_bootanim_prop)
+allow system_app zeroone_bootanim_data_file:dir create_dir_perms;
+allow system_app zeroone_bootanim_data_file:file create_file_perms;
+
+# Allow ZeroOne Hub to toggle ReVanced bind-mount
+set_prop(system_app, revanced_prop)
 # Read selinux status
 allow system_app selinuxfs:file r_file_perms;
 

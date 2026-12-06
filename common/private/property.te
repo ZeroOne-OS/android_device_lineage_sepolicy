@@ -16,3 +16,6 @@ system_internal_prop(zeroone_bootanim_prop)
 
 # PIHooks
 system_public_prop(pih_disable_prop)
+
+# ReVanced rootless bind-mount toggle (persist.sys.revan.mod)
+system_public_prop(revanced_prop)

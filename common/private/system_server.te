@@ -20,6 +20,9 @@ get_prop(system_server, camera2_extensions_prop)
 # PIHooks
 get_prop(system_server, pih_disable_prop)
 
+# ReVanced
+get_prop(system_server, revanced_prop)
+
 # Let system server toggle xtra-daemon
 set_prop(system_server, xtra_control_prop)
 

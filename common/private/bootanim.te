@@ -1,4 +1,6 @@
-dontaudit bootanim system_data_file:dir search;
-
-# Read the ZeroOne boot animation style
+# Read the ZeroOne boot animation style and custom ZIP imported via ZeroOne Hub
 get_prop(bootanim, zeroone_bootanim_prop)
+allow bootanim system_data_root_file:dir search;
+allow bootanim system_data_file:dir search;
+allow bootanim zeroone_bootanim_data_file:dir r_dir_perms;
+allow bootanim zeroone_bootanim_data_file:file r_file_perms;

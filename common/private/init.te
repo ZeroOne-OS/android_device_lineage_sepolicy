@@ -1,0 +1,4 @@
+# Allow init to bind-mount ReVanced patched APKs from /product/etc/rv over /product/app
+allow init system_file:dir { search getattr };
+allow init system_file:file { read open getattr mounton };
+allow init rootfs:filesystem mount;
