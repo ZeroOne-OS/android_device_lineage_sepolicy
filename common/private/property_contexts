@@ -100,3 +100,6 @@ ro.zeroone.reverse_charging.off_value  u:object_r:exported_config_prop:s0 exact 
 
 # ReVanced
 persist.sys.revan.mod                  u:object_r:revanced_prop:s0 exact bool
+
+# ZeroOne Play Store Pixel Camera install guard (opt-in per device tree)
+ro.zeroone.block_play_gcam             u:object_r:exported_config_prop:s0 exact bool
