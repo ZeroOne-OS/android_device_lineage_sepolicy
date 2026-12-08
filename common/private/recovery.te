@@ -29,7 +29,7 @@ allow recovery media_rw_data_file:dir r_dir_perms;
 # chosen package. Without this, user builds (enforcing recovery) fail with
 # "failed to stat ...: Permission denied" / "Error exit from the fuse process".
 allow recovery media_rw_data_file:file r_file_perms;
-# fs_mgr reads /sys/fs/f2fs/features/linear_lookup before fsck'ing /data.
+# fs_mgr reads /sys/fs/f2fs/features/linear_lookup before running fsck on /data.
 r_dir_file(recovery, sysfs_fs_f2fs)
 
 # "Format data & change encryption": create or remove /metadata/zeroone/dfe.
