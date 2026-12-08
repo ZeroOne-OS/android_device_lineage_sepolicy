@@ -25,6 +25,10 @@ allow recovery tmpfs:file link;
 allow recovery rootfs:dir w_dir_perms;
 allow recovery rootfs:file { create_file_perms link };
 allow recovery media_rw_data_file:dir r_dir_perms;
+# Install update from internal storage: the fuse provider stat()s and reads the
+# chosen package. Without this, user builds (enforcing recovery) fail with
+# "failed to stat ...: Permission denied" / "Error exit from the fuse process".
+allow recovery media_rw_data_file:file r_file_perms;
 allow recovery sysfs_perdev_minors:file r_file_perms;
 allowxperm recovery block_device:blk_file ioctl { HDIO_GETGEO BLKGETSIZE };
 
