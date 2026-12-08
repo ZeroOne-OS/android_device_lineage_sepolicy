@@ -1,2 +1,5 @@
 # xtra-daemon control
 get_prop(vendor_init, xtra_control_prop)
+
+# DFE: init.target.rc expands ${ro.zeroone.data_fstab} for mount_all in vendor_init
+get_prop(vendor_init, zeroone_dfe_prop)

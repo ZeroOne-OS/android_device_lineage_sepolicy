@@ -23,3 +23,7 @@
 
 # Custom boot animation ZIP imported by ZeroOne Hub
 /data/misc/zeroone_bootanim(/.*)?           u:object_r:zeroone_bootanim_data_file:s0
+
+# DFE: recovery marker and the boot-time /data fstab selector
+/metadata/zeroone(/.*)?                                 u:object_r:zeroone_metadata_file:s0
+/(system_ext|system/system_ext)/bin/zeroone_dfe_check   u:object_r:zeroone_dfe_exec:s0

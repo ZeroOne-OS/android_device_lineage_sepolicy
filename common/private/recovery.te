@@ -31,6 +31,11 @@ allow recovery media_rw_data_file:dir r_dir_perms;
 allow recovery media_rw_data_file:file r_file_perms;
 # fs_mgr reads /sys/fs/f2fs/features/linear_lookup before fsck'ing /data.
 r_dir_file(recovery, sysfs_fs_f2fs)
+
+# "Format data & change encryption": create or remove /metadata/zeroone/dfe.
+allow recovery metadata_file:dir { write add_name search };
+allow recovery zeroone_metadata_file:dir create_dir_perms;
+allow recovery zeroone_metadata_file:file create_file_perms;
 allow recovery sysfs_perdev_minors:file r_file_perms;
 allowxperm recovery block_device:blk_file ioctl { HDIO_GETGEO BLKGETSIZE };
 

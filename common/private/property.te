@@ -19,3 +19,7 @@ system_public_prop(pih_disable_prop)
 
 # ReVanced rootless bind-mount toggle (persist.sys.revan.mod)
 system_public_prop(revanced_prop)
+
+# DFE: /data fstab picked by zeroone_dfe_check (ro.zeroone.data_fstab). Restricted, not
+# internal: vendor_init expands it in the vendor init.target.rc mount_all line.
+system_restricted_prop(zeroone_dfe_prop)

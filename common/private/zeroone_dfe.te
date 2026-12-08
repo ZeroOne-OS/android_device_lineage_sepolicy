@@ -1,0 +1,15 @@
+# Runs once from init at late-fs, before mount_all --late. If recovery left the
+# DFE marker in /metadata/zeroone, it points ro.zeroone.data_fstab at the
+# unencrypted /data fstab. It only reads; it never touches /data.
+type zeroone_dfe, domain, coredomain;
+type zeroone_dfe_exec, system_file_type, exec_type, file_type;
+
+init_daemon_domain(zeroone_dfe)
+
+allow zeroone_dfe shell_exec:file rx_file_perms;
+allow zeroone_dfe toolbox_exec:file rx_file_perms;
+
+allow zeroone_dfe zeroone_metadata_file:dir search;
+allow zeroone_dfe zeroone_metadata_file:file getattr;
+
+set_prop(zeroone_dfe, zeroone_dfe_prop)
