@@ -90,6 +90,9 @@ persist.sys.pihooks.pi                 u:object_r:system_prop:s0 exact bool
 persist.sys.pihooks.gphotos            u:object_r:system_prop:s0 exact bool
 # Compact HUN
 persist.sys.compact_heads_up_notification.always_show          u:object_r:system_prop:s0
+# ZeroOne Hub: screen recording captures audio from every app. Set by ZeroOne Hub (system_app),
+# read by audioserver (frameworks/av audiopolicy), so it needs a type every domain can read.
+persist.sys.zeroone.capture_all_audio  u:object_r:exported_system_prop:s0 exact bool
 
 # ZeroOne reverse charging
 ro.zeroone.reverse_charging.supported  u:object_r:exported_config_prop:s0 exact bool
