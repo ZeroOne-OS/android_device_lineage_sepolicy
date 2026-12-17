@@ -27,6 +27,10 @@ get_prop(platform_app, pm_archiving_enabled_prop)
 allow platform_app sysfs_zram:dir r_dir_perms;
 allow platform_app sysfs_zram:file r_file_perms;
 
+# Allow SystemUI to read Lock Studio depth cutouts written by ZeroOne Hub
+allow platform_app zeroone_lockstudio_data_file:dir r_dir_perms;
+allow platform_app zeroone_lockstudio_data_file:file r_file_perms;
+
 # Sandbox
 allow platform_app ax_sandbox_service:service_manager find;
 allow platform_app ax_sandbox_vault_file:dir create_dir_perms;
