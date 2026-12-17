@@ -35,6 +35,7 @@ ro.zeroone.build.version               u:object_r:custom_version_prop:s0
 ro.zeroone.build.variant               u:object_r:custom_version_prop:s0
 ro.zeroone.releasetype                 u:object_r:custom_version_prop:s0
 ro.zeroone.device                      u:object_r:custom_version_prop:s0
+ro.zeroone.maintainer                  u:object_r:custom_version_prop:s0
 
 # Display
 ro.bootanim.set_orientation_logical_0  u:object_r:surfaceflinger_prop:s0 exact enum ORIENTATION_0 ORIENTATION_90 ORIENTATION_180 ORIENTATION_270
@@ -106,6 +107,16 @@ persist.sys.revan.mod                  u:object_r:revanced_prop:s0 exact bool
 
 # ZeroOne Play Store Pixel Camera install guard (opt-in per device tree)
 ro.zeroone.block_play_gcam             u:object_r:exported_config_prop:s0 exact bool
+
+# ZeroOne Dual ALS & display darkening (opt-in per device tree)
+ro.zeroone.dual_als.supported          u:object_r:exported_config_prop:s0 exact bool
+ro.zeroone.dual_als.sensor_type        u:object_r:exported_config_prop:s0 exact string
+ro.zeroone.dual_als.hbm_min_lux        u:object_r:exported_config_prop:s0 exact string
+ro.zeroone.dual_als.touch_cover_rect   u:object_r:exported_config_prop:s0 exact string
+ro.zeroone.display.smooth_darkening    u:object_r:exported_config_prop:s0 exact bool
+
+# ZeroOne BoostFramework opt-in (alternative to config_supportsBoostFramework RRO)
+ro.zeroone.boost_framework.supported   u:object_r:exported_config_prop:s0 exact bool
 
 # DFE
 ro.zeroone.data_fstab                  u:object_r:zeroone_dfe_prop:s0 exact string
