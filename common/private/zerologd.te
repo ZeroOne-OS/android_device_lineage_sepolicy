@@ -1,0 +1,28 @@
+# zerologd (packages/apps/ZeroLog/native/zerologd): privilege-separated, read-only
+# kernel log (dmesg) and proc diagnostic daemon for ZeroLog (system_app).
+type zerologd, domain, coredomain;
+type zerologd_exec, system_file_type, exec_type, file_type;
+type zerologd_service, service_manager_type;
+
+init_daemon_domain(zerologd)
+
+binder_use(zerologd)
+add_service(zerologd, zerologd_service)
+allow system_app zerologd_service:service_manager find;
+binder_call(system_app, zerologd)
+
+# Non-destructive kernel ring buffer snapshot via syslog(2) SYSLOG_ACTION_READ_ALL
+allow zerologd self:capability2 syslog;
+allow zerologd kernel:system syslog_read;
+
+# Strictly allowlisted read-only kernel diagnostic proc/selinux nodes
+allow zerologd proc_version:file r_file_perms;
+allow zerologd proc_cmdline:file r_file_perms;
+allow zerologd proc_bootconfig:file r_file_perms;
+allow zerologd proc_modules:file r_file_perms;
+allow zerologd proc_meminfo:file r_file_perms;
+allow zerologd proc_vmstat:file r_file_perms;
+allow zerologd proc_uptime:file r_file_perms;
+allow zerologd proc_loadavg:file r_file_perms;
+allow zerologd proc_interrupts:file r_file_perms;
+allow zerologd selinuxfs:file r_file_perms;

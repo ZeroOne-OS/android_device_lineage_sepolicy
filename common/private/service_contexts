@@ -28,3 +28,6 @@ parallel                                  u:object_r:parallel_space_service:s0
 
 # AxSandbox
 ax_sandbox                              u:object_r:ax_sandbox_service:s0
+
+# ZeroLog
+zerologd                                u:object_r:zerologd_service:s0
