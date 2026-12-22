@@ -13,5 +13,8 @@ type zeroone_bootanim_data_file, file_type, data_file_type, core_data_file_type;
 # Lock Studio depth subject cutouts managed by ZeroOne Hub and read by SystemUI
 type zeroone_lockstudio_data_file, file_type, data_file_type, core_data_file_type;
 
+# Ad blocking: settings and list from ZeroOne Hub, numbers from netd
+type zeroone_dnsfilter_data_file, file_type, data_file_type, core_data_file_type;
+
 # DFE marker written by recovery (/metadata/zeroone/dfe)
 type zeroone_metadata_file, file_type;

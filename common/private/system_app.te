@@ -25,6 +25,10 @@ allow system_app zeroone_bootanim_data_file:file create_file_perms;
 allow system_app zeroone_lockstudio_data_file:dir create_dir_perms;
 allow system_app zeroone_lockstudio_data_file:file create_file_perms;
 
+# ZeroOne Hub sets up ad blocking
+allow system_app zeroone_dnsfilter_data_file:dir create_dir_perms;
+allow system_app zeroone_dnsfilter_data_file:file create_file_perms;
+
 # Allow ZeroOne Hub to toggle ReVanced bind-mount
 set_prop(system_app, revanced_prop)
 # Read selinux status

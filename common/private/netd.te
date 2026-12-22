@@ -1,0 +1,4 @@
+# Ad blocking: netd watches the directory for new settings and a new list from ZeroOne Hub,
+# and leaves today's numbers there
+allow netd zeroone_dnsfilter_data_file:dir rw_dir_perms;
+allow netd zeroone_dnsfilter_data_file:file create_file_perms;
