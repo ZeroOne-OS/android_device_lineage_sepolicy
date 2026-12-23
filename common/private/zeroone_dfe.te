@@ -1,6 +1,7 @@
 # Runs once from init at late-fs, before mount_all --late. If recovery left the
 # DFE marker in /metadata/zeroone, it points ro.zeroone.data_fstab at the
-# unencrypted /data fstab. It only reads; it never touches /data.
+# unencrypted /data fstab, and puts a device-mapper device that changes nothing
+# (dm-linear) over userdata, which system updates need. It never writes to userdata.
 type zeroone_dfe, domain, coredomain;
 type zeroone_dfe_exec, system_file_type, exec_type, file_type;
 
@@ -13,3 +14,10 @@ allow zeroone_dfe zeroone_metadata_file:dir search;
 allow zeroone_dfe zeroone_metadata_file:file getattr;
 
 set_prop(zeroone_dfe, zeroone_dfe_prop)
+
+# blockdev for the size of userdata, dmctl for the device over it
+allow zeroone_dfe system_file:file rx_file_perms;
+allow zeroone_dfe block_device:dir search;
+allow zeroone_dfe userdata_block_device:blk_file r_file_perms;
+allow zeroone_dfe dm_device:chr_file rw_file_perms;
+allow zeroone_dfe self:global_capability_class_set sys_admin;
