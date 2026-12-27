@@ -1,0 +1,4 @@
+# SystemUI shows the speed of the graphics on the lock screen (ZeroOne Hub > Lock screen info).
+# Only the current clock, and only to read it.
+allow platform_app sysfs_kgsl:lnk_file r_file_perms;
+allow platform_app sysfs_kgsl_gpuclk:file r_file_perms;
