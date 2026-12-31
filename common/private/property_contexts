@@ -95,6 +95,9 @@ persist.sys.compact_heads_up_notification.always_show          u:object_r:system
 # read by audioserver (frameworks/av audiopolicy), so it needs a type every domain can read.
 persist.sys.zeroone.capture_all_audio  u:object_r:exported_system_prop:s0 exact bool
 
+# ZeroOne HD voice for Bluetooth calls
+ro.zeroone.bluetooth_hd_calls.supported u:object_r:exported_config_prop:s0 exact bool
+
 # ZeroOne reverse charging
 ro.zeroone.reverse_charging.supported  u:object_r:exported_config_prop:s0 exact bool
 ro.zeroone.reverse_charging.type       u:object_r:exported_config_prop:s0 exact string
