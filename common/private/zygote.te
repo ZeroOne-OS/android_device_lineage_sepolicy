@@ -4,3 +4,8 @@
 # system_server stays the only writer.
 allow zygote font_data_file:dir r_dir_perms;
 allow zygote font_data_file:file r_file_perms;
+
+# The child zygotes of WebView and of isolated services run the same code before
+# every fork. Without this they keep the fonts they were started with.
+allow { app_zygote webview_zygote } font_data_file:dir r_dir_perms;
+allow { app_zygote webview_zygote } font_data_file:file r_file_perms;
