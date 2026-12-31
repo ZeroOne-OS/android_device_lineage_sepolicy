@@ -4,3 +4,5 @@ allow bootanim system_data_root_file:dir search;
 allow bootanim system_data_file:dir search;
 allow bootanim zeroone_bootanim_data_file:dir r_dir_perms;
 allow bootanim zeroone_bootanim_data_file:file r_file_perms;
+# "auto" background: follow the dark theme setting, persist.sys.theme
+get_prop(bootanim, theme_prop)
